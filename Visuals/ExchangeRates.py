@@ -31,7 +31,7 @@ class ExchangeRates:
         # Fetch new rates
         try:
             url = f"{self.api_url}/{base_currency}"
-            print(f"🌐 Fetching rates from {url}")
+            print(f"Fetching rates from {url}")
 
             response = requests.get(url, timeout=10)
             response.raise_for_status()
@@ -89,14 +89,14 @@ class ExchangeRates:
         Example:
             Convert 100 SEK to USD:
             - Get rates with base=USD: {"SEK": 10.87} (1 USD = 10.87 SEK)
-            - Calculate: 100 SEK / 10.87 = 9.20 USD ✓
+            - Calculate: 100 SEK / 10.87 = 9.20 USD
         """
         from_currency = from_currency.upper()
         to_currency = to_currency.upper()
 
         # Same currency = no conversion
         if from_currency == to_currency:
-            print(f"️ Same currency ({from_currency}), no conversion needed")
+            print(f"Same currency ({from_currency}), no conversion needed")
             return round(amount, 2)
 
         # Get rates with to_currency as base
@@ -116,7 +116,7 @@ class ExchangeRates:
         # Convert: amount / rate
         converted = amount / rate
 
-        print(f"💱 Convert: {amount:.2f} {from_currency} → {converted:.2f} {to_currency} (rate: {rate:.4f})")
+        print(f"Convert: {amount:.2f} {from_currency} → {converted:.2f} {to_currency} (rate: {rate:.4f})")
 
         return round(converted, 2)
 
@@ -174,7 +174,7 @@ class ExchangeRates:
             converted_accounts.append(converted_account)
 
         print(f"\n{'=' * 60}")
-        print(f"✅ TOTAL: {total_balance:.2f} {base_currency}")
+        print(f"TOTAL: {total_balance:.2f} {base_currency}")
         print(f"{'=' * 60}\n")
 
         return {
@@ -197,7 +197,7 @@ def get_currency_converter() -> ExchangeRates:
     global _currency_converter_instance
 
     if _currency_converter_instance is None:
-        print("🆕 Creating new currency converter instance")
+        print("Creating new currency converter instance")
         _currency_converter_instance = ExchangeRates()
     else:
         print("Reusing existing currency converter instance")

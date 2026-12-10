@@ -207,7 +207,7 @@ def create_header_section(month, user_id, styles):
         spaceAfter=15
     )
 
-    elements.append(Paragraph(f"💰 Monthly Financial Report", title_style))
+    elements.append(Paragraph(f"Monthly Financial Report", title_style))
 
     # Parse month for better formatting
     year, month_num = month.split('-')
@@ -236,7 +236,7 @@ def create_executive_summary(insights, styles):
         fontName='Helvetica-Bold'
     )
 
-    elements.append(Paragraph("📊 Executive Summary", header_style))
+    elements.append(Paragraph("Executive Summary", header_style))
 
     # Create summary cards in a table
     summary_data = [
@@ -395,7 +395,7 @@ def create_merchant_breakdown_section(df, styles):
         fontName='Helvetica-Bold'
     )
 
-    elements.append(Paragraph("🏪 Top Merchants by Spending", header_style))
+    elements.append(Paragraph("Top Merchants by Spending", header_style))
     elements.append(Spacer(1, 8))
 
     # Merchant table only
@@ -447,16 +447,15 @@ def create_top_spending_section(insights, styles):
         fontName='Helvetica-Bold'
     )
 
-    elements.append(Paragraph("🔝 Top Expense Highlights", header_style))
+    elements.append(Paragraph("Top Expense Highlights", header_style))
     elements.append(Spacer(1, 10))
 
     # Top 3 expense days
     if len(insights['top_3_expense_days']) > 0:
         table_data = [['Rank', 'Date', 'Total Expenses']]
         for rank, (date, amount) in enumerate(insights['top_3_expense_days'].items(), 1):
-            emoji = "🥇" if rank == 1 else "🥈" if rank == 2 else "🥉"
             table_data.append([
-                f"{emoji} #{rank}",
+                f"#{rank}",
                 str(date),
                 f"SEK {amount:,.2f}"
             ])
@@ -482,14 +481,14 @@ def create_top_spending_section(insights, styles):
 
     # Largest and Smallest expense transactions
     if insights['largest_expense'] and insights['smallest_expense']:
-        elements.append(Paragraph("💳 Expense Transaction Extremes", styles['Heading3']))
+        elements.append(Paragraph("Expense Transaction Extremes", styles['Heading3']))
         elements.append(Spacer(1, 8))
 
         lt = insights['largest_expense']
         st = insights['smallest_expense']
 
         extremes_data = [
-            ['', '🔺 Largest', '🔻 Smallest'],
+            ['', 'Largest', 'Smallest'],
             ['Date', str(lt['date']), str(st['date'])],
             ['Merchant', str(lt['name'])[:20], str(st['name'])[:20]],
             ['Amount', f"SEK {lt['amount']:,.2f}", f"SEK {st['amount']:,.2f}"],
@@ -531,7 +530,7 @@ def create_transaction_list_section(df, summary, styles):
     )
 
     elements.append(PageBreak())
-    elements.append(Paragraph("📝 Complete Transaction List", header_style))
+    elements.append(Paragraph("Complete Transaction List", header_style))
     elements.append(Spacer(1, 12))
 
     table_data = [['Date', 'Merchant', 'Amount', 'Description']]

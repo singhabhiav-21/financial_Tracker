@@ -68,7 +68,7 @@ const container = document.getElementById('toast-container');
 
     toast.innerHTML = `
         <div class="toast-icon">
-            ${type === 'error' ? '❌' : '✅'}
+            ${type === 'error' ? '✕' : '✓'}
         </div>
         <div class="toast-message">${escapeHtml(message)}</div>
         <div class="toast-close">&times;</div>

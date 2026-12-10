@@ -2,7 +2,7 @@
 const API_URL = 'http://localhost:8000';
 const currentUserId = parseInt(sessionStorage.getItem('user_id'));
 
-// ✅ Redirect to login if not authenticated
+// Redirect to login if not authenticated
 if (!currentUserId && window.location.pathname !== '/' && !window.location.pathname.includes('index.html')) {
     alert('Please log in first');
     window.location.href = '/';

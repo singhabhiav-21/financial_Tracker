@@ -14,7 +14,7 @@ async function checkAuth() {
 
         // If explicitly unauthorized, redirect
         if (res.status === 401) {
-            console.warn('🔒 Not authenticated (401), redirecting to login');
+            console.warn('Not authenticated (401), redirecting to login');
             sessionStorage.clear();
             localStorage.clear();
             window.location.replace('/');
@@ -23,27 +23,27 @@ async function checkAuth() {
 
         // If other error, don't redirect (network issues, etc)
         if (!res.ok) {
-            console.error(`⚠️ Auth check failed: ${res.status}`);
+            console.error(`Auth check failed: ${res.status}`);
             return false;
         }
 
         const data = await res.json();
 
         if (!data.authenticated || !data.user_id) {
-            console.warn('🔒 Not authenticated (no session), redirecting');
+            console.warn('Not authenticated (no session), redirecting');
             sessionStorage.clear();
             localStorage.clear();
             window.location.replace('/');
             return false;
         }
 
-        // ✅ Authenticated
-        console.log(`✅ Authenticated as user ${data.user_id}`);
+        // Authenticated
+        console.log(`Authenticated as user ${data.user_id}`);
         baseCurrency = sessionStorage.getItem('base_currency') || 'USD';
         return true;
 
     } catch (err) {
-        console.error('❌ Auth check error:', err);
+        console.error('Auth check error:', err);
         // Network errors shouldn't trigger redirect
         // (might be temporary connection issue)
         return false;
@@ -134,7 +134,7 @@ function addCurrencySelector() {
         <div style="display: flex; align-items: center; gap: 15px;">
             <div style="display: flex; align-items: center; gap: 8px;">
                 <label style="font-size: 14px; color: #666; font-weight: 500;">
-                    💱 Currency:
+                    Currency:
                 </label>
                 <select id="currency-selector" style="
                     padding: 8px 12px;
@@ -602,7 +602,7 @@ function showConversionInfo(data) {
         if (section && !document.getElementById('currency-info')) {
             section.insertAdjacentHTML('beforeend', `
                 <div id="currency-info" style="font-size: 12px; color: #666; margin-top: 5px;">
-                    💱 Converted from: ${currencies.join(', ')}
+                    Converted from: ${currencies.join(', ')}
                 </div>
             `);
         }
@@ -613,7 +613,7 @@ function showConversionInfo(data) {
 document.addEventListener('DOMContentLoaded', async function() {
     console.log('=== DASHBOARD INITIALIZED ===');
 
-    // ✅ Single auth check at startup
+    // Single auth check at startup
     const authenticated = await checkAuth();
     if (!authenticated) {
         console.warn('Auth failed, stopping initialization');
@@ -622,7 +622,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 
 
-    // ✅ Only initialize if authenticated
+    // Only initialize if authenticated
     if (typeof Chart === 'undefined') {
         const script = document.createElement('script');
         script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js';
@@ -639,12 +639,12 @@ document.addEventListener('DOMContentLoaded', async function() {
 });
 
 function initializeDashboard() {
-    console.log('✅ Starting dashboard initialization...');
+    console.log('Starting dashboard initialization...');
     addCurrencySelector();
     addWeekSelector();
     loadDashboard();
 
-    // ✅ Refresh every minute
+    // Refresh every minute
     setInterval(loadDashboard, 60000);
 }
 
@@ -653,4 +653,4 @@ window.logout = logout;
 window.changeCurrency = changeCurrency;
 window.changeWeekPeriod = changeWeekPeriod;
 
-console.log('✅ Dashboard loaded');
+console.log('Dashboard loaded');

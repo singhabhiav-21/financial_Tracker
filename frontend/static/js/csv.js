@@ -239,7 +239,7 @@ function showResults(result) {
     hideProgress();
 
     const resultsDiv = document.getElementById('importResults');
-    document.getElementById('resultIcon').textContent = '✅';
+    document.getElementById('resultIcon').textContent = '✓';
     document.getElementById('resultTitle').textContent = 'Import Successful';
 
     document.getElementById('resultStats').innerHTML = `

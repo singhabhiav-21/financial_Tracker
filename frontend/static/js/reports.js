@@ -122,22 +122,22 @@ async function loadReports() {
     reportsTable.style.display = 'none';
 
     try {
-        console.log('🔍 Fetching reports...');
+        console.log('Fetching reports...');
 
         const response = await fetch('/api/reports', {
             credentials: 'include'
         });
 
-        console.log('📥 Response status:', response.status);
+        console.log('Response status:', response.status);
 
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({}));
-            console.error('❌ Error response:', errorData);
+            console.error('Error response:', errorData);
             throw new Error(errorData.detail || `HTTP ${response.status}`);
         }
 
         const data = await response.json();
-        console.log('✅ Reports loaded:', data);
+        console.log('Reports loaded:', data);
 
         loadingState.style.display = 'none';
 
@@ -152,7 +152,7 @@ async function loadReports() {
         reportsTable.style.display = 'block';
 
     } catch (err) {
-        console.error('❌ Load reports error:', err);
+        console.error('Load reports error:', err);
         loadingState.style.display = 'none';
         showMessage(`Failed to load reports: ${err.message}`, 'error');
     }
@@ -183,7 +183,7 @@ async function handleGenerateReport(e) {
         const data = await response.json();
         if (!response.ok) throw new Error(data.detail);
 
-        showMessage(`✓ Report generated for ${formatMonth(month)}. Click Download to view it.`, 'success');
+        showMessage(`Report generated for ${formatMonth(month)}. Click Download to view it.`, 'success');
         await loadReports()
 
     } catch (err) {
@@ -233,7 +233,7 @@ async function deleteReport(reportId) {
 
         if (!response.ok) throw new Error();
 
-        showMessage('✓ Report deleted', 'success');
+        showMessage('Report deleted', 'success');
         closeDeleteModal();
         setTimeout(loadReports, 500);
 

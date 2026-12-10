@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💰 FinTracker
+# FinTracker
 
 **A personal finance tracker built with FastAPI and MySQL**
 
@@ -14,7 +14,7 @@ Manage multiple accounts, import bank statements, convert currencies with live r
 ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=flat&logo=chartdotjs&logoColor=white)
 ![Render](https://img.shields.io/badge/Deployed-Render-46E3B7?style=flat&logo=render&logoColor=white)
 
-[**Live Demo**](https://fintracker-kw1h.onrender.com) · [Getting Started](#-getting-started) · [API](#-api-reference) · [Roadmap](#-roadmap)
+[**Live Demo**](https://fintracker-kw1h.onrender.com) · [Getting Started](#getting-started) · [API](#api-reference) · [Roadmap](#roadmap)
 
 <img width="100%" alt="FinTracker dashboard" src="https://github.com/user-attachments/assets/4ff440ac-4b4a-466c-8469-d8c7624cb669" />
 
@@ -28,24 +28,24 @@ Manage multiple accounts, import bank statements, convert currencies with live r
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [About](#-about)
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Architecture](#-architecture)
-- [Getting Started](#-getting-started)
-- [Environment Variables](#-environment-variables)
-- [Security](#-security)
-- [API Reference](#-api-reference)
-- [Database Design](#-database-design)
-- [Testing](#-testing)
-- [Known Limitations](#-known-limitations)
-- [Roadmap](#-roadmap)
+- [About](#about)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Security](#security)
+- [API Reference](#api-reference)
+- [Database Design](#database-design)
+- [Testing](#testing)
+- [Known Limitations](#known-limitations)
+- [Roadmap](#roadmap)
 
 ---
 
-## 📖 About
+## About
 
 FinTracker is a web-based personal finance tracker. I built it as a personal project to explore backend architecture, secure data handling and real-world deployment constraints.
 
@@ -62,13 +62,13 @@ FinTracker is a web-based personal finance tracker. I built it as a personal pro
 
 ---
 
-## ✨ Features
+## Features
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 📊 Dashboard
+### Dashboard
 - Account balance overview with currency conversion
 - Weekly income vs expense charts (configurable range)
 - Recent transaction history
@@ -77,7 +77,7 @@ FinTracker is a web-based personal finance tracker. I built it as a personal pro
 </td>
 <td width="50%" valign="top">
 
-### 🏦 Account Management
+### Account Management
 - Multiple account types (savings, current, stocks, crypto, etc.)
 - Multi-currency account support
 - Update balance, currency and platform
@@ -88,7 +88,7 @@ FinTracker is a web-based personal finance tracker. I built it as a personal pro
 <tr>
 <td width="50%" valign="top">
 
-### 💸 Transactions
+### Transactions
 - Add, edit and delete transactions
 - Category-based organization
 - Date-based filtering and search
@@ -97,7 +97,7 @@ FinTracker is a web-based personal finance tracker. I built it as a personal pro
 </td>
 <td width="50%" valign="top">
 
-### 📥 CSV Import
+### CSV Import
 - Bulk import from bank statements
 - Flexible column mapping for common CSV formats
 - Automatic duplicate prevention
@@ -108,7 +108,7 @@ FinTracker is a web-based personal finance tracker. I built it as a personal pro
 <tr>
 <td colspan="2" valign="top">
 
-### 📄 Monthly PDF Reports
+### Monthly PDF Reports
 Summary metrics for income and expenses · Daily income vs expense charts · Merchant spending overview · Full transaction listings
 
 </td>
@@ -117,7 +117,7 @@ Summary metrics for income and expenses · Daily income vs expense charts · Mer
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer | Technologies |
 |---|---|
@@ -130,7 +130,7 @@ Summary metrics for income and expenses · Daily income vs expense charts · Mer
 
 ---
 
-## 🧱 Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -171,7 +171,7 @@ financial_Tracker/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Option 1: Docker (recommended)
 
@@ -220,18 +220,18 @@ The app runs at **http://localhost:8000**.
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 | Variable | Required | Description |
 |---|:---:|---|
-| `SECRET_KEY` | ✅ | Key used to sign session cookies |
+| `SECRET_KEY` | Yes | Key used to sign session cookies |
 | `DB_HOST` | | MySQL host (default `mysql`, the Docker Compose service name) |
 | `DB_PORT` | | MySQL port (default `3306`) |
-| `DB_USER` | ✅* | MySQL user (falls back to `MYSQL_USER`) |
-| `DB_PASSWORD` | ✅* | MySQL password (falls back to `MYSQL_PASSWORD`) |
-| `DB_NAME` | ✅* | Database name (falls back to `MYSQL_DB`) |
+| `DB_USER` | Yes* | MySQL user (falls back to `MYSQL_USER`) |
+| `DB_PASSWORD` | Yes* | MySQL password (falls back to `MYSQL_PASSWORD`) |
+| `DB_NAME` | Yes* | Database name (falls back to `MYSQL_DB`) |
 | `DB_POOL_SIZE` | | Connection pool size (default `1`) |
-| `MYSQL_PASSWORD`, `MYSQL_DB` | 🐳 | Docker only: root password and database name for the MySQL container |
+| `MYSQL_PASSWORD`, `MYSQL_DB` | Docker only | Root password and database name for the MySQL container |
 
 \* Set either the `DB_*` variable or its `MYSQL_*` fallback. With Docker Compose the app connects as `root`, so set `DB_USER=root`.
 
@@ -251,7 +251,7 @@ MYSQL_DB=fintracker
 
 ---
 
-## 🛡 Security
+## Security
 
 - **Password hashing with bcrypt.** Accounts created before the switch from salted SHA-256 are re-hashed with bcrypt automatically on their next login
 - **Session-based authentication** with signed cookies
@@ -265,7 +265,7 @@ MYSQL_DB=fintracker
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 <details>
 <summary><b>Authentication</b></summary>
@@ -343,7 +343,7 @@ MYSQL_DB=fintracker
 
 ---
 
-## 🗄 Database Design
+## Database Design
 
 | Table | Purpose |
 |---|---|
@@ -358,7 +358,7 @@ The full schema is in [`budget_db.sql`](budget_db.sql).
 
 ---
 
-## 🧪 Testing
+## Testing
 
 Tests use **pytest** and run against a real MySQL database. GitHub Actions runs them on every push and pull request to `main`.
 
@@ -369,7 +369,7 @@ pytest
 
 ---
 
-## ⚠️ Known Limitations
+## Known Limitations
 
 - Rate limiting is stored in memory, so it resets on restart and is not shared between workers (Redis would be the production choice)
 - Render's free tier causes cold starts
@@ -377,7 +377,7 @@ pytest
 
 ---
 
-## 🗺 Roadmap
+## Roadmap
 
 - [ ] Budget tracking and alerts
 - [ ] Syncing transactions to accounts
@@ -391,6 +391,6 @@ pytest
 
 Built by [Abhinav Singh](https://github.com/singhabhiav-21)
 
-⭐ If you found this project useful, consider giving it a star!
+If you found this project useful, consider giving it a star!
 
 </div>

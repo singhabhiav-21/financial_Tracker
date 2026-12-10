@@ -59,7 +59,7 @@ function showMessage(message, type = 'success') {
 
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    const icon = type === 'error' ? '❌' : '✅';
+    const icon = type === 'error' ? '✕' : '✓';
 
     toast.innerHTML = `
         <span class="toast-icon">${icon}</span>
@@ -293,13 +293,13 @@ function deleteAccount(accountId, accountName, accountBalance) {
     if (infoDiv) {
         infoDiv.innerHTML = `
             <strong style="color: #1a202c; font-size: 16px; display: block; margin-bottom: 8px;">
-                📊 ${escapeHtml(accountName)}
+                ${escapeHtml(accountName)}
             </strong>
             <span style="color: #666; font-size: 14px; display: block; margin-bottom: 4px;">
-                💰 Balance: $${parseFloat(accountBalance || 0).toFixed(2)}
+                Balance: $${parseFloat(accountBalance || 0).toFixed(2)}
             </span>
             <span style="color: #999; font-size: 13px;">
-                🆔 Account ID: ${accountId}
+                Account ID: ${accountId}
             </span>
         `;
     }
@@ -342,7 +342,7 @@ async function handleDeleteAccount(e) {
     const deleteBtn = e.target.querySelector('.btn-danger');
     const originalText = deleteBtn.innerHTML;
     deleteBtn.disabled = true;
-    deleteBtn.innerHTML = '⏳ Deleting...';
+    deleteBtn.innerHTML = 'Deleting...';
 
     try {
         const response = await fetch(`/accounts/${accountToDelete}`, {
@@ -513,7 +513,7 @@ async function handleUpdateAccount(e) {
     const submitBtn = e.target.querySelector('.btn-primary');
     const originalText = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '⏳ Updating...';
+    submitBtn.innerHTML = 'Updating...';
 
     try {
         const response = await fetch(`/accounts/${accountToUpdate}`, {
@@ -530,7 +530,7 @@ async function handleUpdateAccount(e) {
         console.log('Update response:', response.status, result);
 
         if (response.ok) {
-            showMessage('✓ Account updated successfully!', 'success');
+            showMessage('Account updated successfully!', 'success');
             closeUpdateModal();
             await loadAccounts(); // Reload the accounts list
         } else {
@@ -547,7 +547,7 @@ async function handleUpdateAccount(e) {
 }
 
 
-console.log('✅ Account update functionality loaded');
+console.log('Account update functionality loaded');
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', async function() {
     console.log('=== ACCOUNTS PAGE INITIALIZED ===');
@@ -562,27 +562,27 @@ document.addEventListener('DOMContentLoaded', async function() {
     const addForm = document.getElementById('addAccountForm');
     if (addForm) {
         addForm.addEventListener('submit', handleAddAccount);
-        console.log('✅ Add form submit handler attached');
+        console.log('Add form submit handler attached');
     } else {
-        console.error('❌ Add form not found!');
+        console.error('Add form not found!');
     }
 
     // Attach Delete Account form handler
     const deleteForm = document.getElementById('deleteAccountForm');
     if (deleteForm) {
         deleteForm.addEventListener('submit', handleDeleteAccount);
-        console.log('✅ Delete form submit handler attached');
+        console.log('Delete form submit handler attached');
     } else {
-        console.error('❌ Delete form not found!');
+        console.error('Delete form not found!');
     }
 
-    // ✅ ADD THIS: Attach Update Account form handler
+    // ADD THIS: Attach Update Account form handler
     const updateForm = document.getElementById('updateAccountForm');
     if (updateForm) {
         updateForm.addEventListener('submit', handleUpdateAccount);
-        console.log('✅ Update form submit handler attached');
+        console.log('Update form submit handler attached');
     } else {
-        console.error('❌ Update form not found!');
+        console.error('Update form not found!');
     }
 
     // Close modal when clicking outside

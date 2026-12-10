@@ -38,11 +38,11 @@ app.add_middleware(
 @app.middleware("http")
 async def debug_session_middleware(request: Request, call_next):
     print(f"\n{'=' * 60}")
-    print(f"📥 REQUEST: {request.method} {request.url.path}")
-    print(f"🍪 Incoming Cookies: {request.cookies}")
+    print(f"REQUEST: {request.method} {request.url.path}")
+    print(f"Incoming Cookies: {request.cookies}")
     response = await call_next(request)
-    print(f"📤 RESPONSE: {response.status_code}")
-    print(f"🍪 Set-Cookie: {response.headers.get('set-cookie', 'NONE')}")
+    print(f"RESPONSE: {response.status_code}")
+    print(f"Set-Cookie: {response.headers.get('set-cookie', 'NONE')}")
     print(f"{'=' * 60}\n")
     return response
 
