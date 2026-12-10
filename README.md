@@ -16,7 +16,7 @@ Manage multiple accounts, import bank statements, convert currencies with live r
 
 [**Live Demo**](https://fintracker-kw1h.onrender.com) · [Getting Started](#getting-started) · [API](#api-reference) · [Roadmap](#roadmap)
 
-<img width="100%" alt="FinTracker dashboard" src="https://github.com/user-attachments/assets/4ff440ac-4b4a-466c-8469-d8c7624cb669" />
+<img width="2048" height="1150" alt="FinTracker dashboard" src="https://github.com/user-attachments/assets/4ff440ac-4b4a-466c-8469-d8c7624cb669" />
 
 </div>
 
@@ -132,15 +132,19 @@ Summary metrics for income and expenses · Daily income vs expense charts · Mer
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    UI["Frontend<br/>HTML · JS · Chart.js"] -->|"REST + session cookie"| API["FastAPI routers"]
-    API --> DAO["DAO layer"]
-    DAO --> DB[("MySQL")]
-    API --> RPT["Report generator<br/>Pandas · ReportLab"]
-    RPT --> DAO
-    API --> FX["Exchange rate service"]
-    FX -->|"cached 12h"| EXT["exchangerate-api.com"]
+```text
+┌──────────────────┐   REST + session cookie   ┌──────────────────┐        ┌───────────┐
+│     Frontend     │ ────────────────────────► │  FastAPI routers │ ─────► │ DAO layer │
+│ HTML · JS ·      │                           └──────────────────┘        └─────┬─────┘
+│ Chart.js         │                              │            │                 │
+└──────────────────┘                              ▼            ▼                 ▼
+                                   ┌──────────────────┐  ┌───────────────┐  ┌─────────┐
+                                   │ Report generator │  │ Exchange rate │  │  MySQL  │
+                                   │ Pandas·ReportLab │  │    service    │  └─────────┘
+                                   └──────────────────┘  └───────┬───────┘
+                                     (reads via DAO)             │ cached 12h
+                                                                 ▼
+                                                       exchangerate-api.com
 ```
 
 <details>
