@@ -395,6 +395,4 @@ pytest
 
 Built by [Abhinav Singh](https://github.com/singhabhiav-21)
 
-If you found this project useful, consider giving it a star!
-
 </div>
