@@ -1,6 +1,6 @@
 
 from databaseDAO.sqlConnector import db
-from databaseDAO.userDAO import hashAgain
+from databaseDAO.userDAO import verify_password
 
 
 
@@ -91,11 +91,8 @@ def delete_account(current_user_id: int, account_id: int, password: str) -> bool
             print(f"No user found with ID {current_user_id}")
             return False
 
-        stored_pw = row["password"]
-        salt, real_hash_pw = stored_pw.split(":")
-        password_hash = hashAgain(salt, password)
-
-        if real_hash_pw != password_hash:
+        matches, _ = verify_password(password, row["password"])
+        if not matches:
             print(f"Incorrect password for user {current_user_id}")
             return False
 

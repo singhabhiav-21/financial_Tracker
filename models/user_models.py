@@ -20,7 +20,6 @@ class UpdateUserRequest(BaseModel):
 
 
 class UpdatePasswordRequest(BaseModel):
-    email: str
     old_password: str
     password: str
     re_password: str

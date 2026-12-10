@@ -2,8 +2,13 @@ from contextlib import contextmanager
 
 from databaseDAO.sqlConnector import db
 import hashlib
-import os
+import hmac
 from datetime import datetime, timedelta
+
+import bcrypt
+
+# bcrypt only uses the first 72 bytes of a password; newer versions raise instead.
+BCRYPT_MAX_BYTES = 72
 
 # Rate limiting dictionary (in production, use Redis)
 login_attempts = {}
@@ -41,9 +46,31 @@ def isEmail(cursor, email):
 
 
 def hashpassword(password):
-    salt = os.urandom(16).hex()
-    hashed = hashlib.sha256((salt + password).encode()).hexdigest()
-    return salt + ":" + hashed
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+
+
+def verify_password(password, stored_pw):
+    """Check a password against a stored hash.
+
+    Returns (matches, needs_rehash). Accepts bcrypt hashes and the legacy
+    "salt:sha256hex" format; a legacy match should be rehashed with bcrypt.
+    """
+    if not stored_pw:
+        return False, False
+
+    if stored_pw.startswith("$2"):
+        pw_bytes = password.encode()
+        if len(pw_bytes) > BCRYPT_MAX_BYTES:
+            return False, False
+        return bcrypt.checkpw(pw_bytes, stored_pw.encode()), False
+
+    if ":" not in stored_pw:
+        return False, False
+    salt, legacy_hash = stored_pw.split(":", 1)
+    candidate = hashlib.sha256((salt + password).encode()).hexdigest()
+    matches = hmac.compare_digest(candidate, legacy_hash)
+    can_rehash = len(password.encode()) <= BCRYPT_MAX_BYTES
+    return matches, matches and can_rehash
 
 
 def checkpassword(password):
@@ -55,6 +82,9 @@ def checkpassword(password):
     if len(password) < 8:
         print("The password is too short, the password length should be larger than 8.")
         return False, "Password too short"
+
+    if len(password.encode()) > BCRYPT_MAX_BYTES:
+        return False, "Password too long"
 
     if not any(c in special for c in password):
         print("The password does not contain any special symbols e.g. '!#€...'. ")
@@ -112,6 +142,10 @@ def check_rate_limit(email):
         return True
 
 
+def reset_rate_limit(key):
+    login_attempts.pop(key, None)
+
+
 def logIn(email, password):
     if "@" not in email:
         print("This is not an email.")
@@ -122,47 +156,28 @@ def logIn(email, password):
         return False, None
 
     with db() as (conn, cursor):
-
-        salt = passwordSalt(cursor, email)
-        if not salt:
-            print("The email or password is incorrect!")
-            return False, None
-        hashedPw = hashAgain(salt, password)
-
         query = "SELECT password, user_id FROM users WHERE email = %s"
         cursor.execute(query, (email,))
         row = cursor.fetchone()
         if not row:
-            print("Invalid email or password")
+            print("The email or password is incorrect!")
             return False, None
 
         stored_pw, user_id = row
-        _, realHashpw = stored_pw.split(":")
-
-        if hashedPw == realHashpw:
-            print("Login Successful")
-            # Reset rate limit on successful login
-            if email in login_attempts:
-                del login_attempts[email]
-            return True, user_id
-        else:
+        matches, needs_rehash = verify_password(password, stored_pw)
+        if not matches:
             print("The email or password is incorrect")
             return False, None
 
+        if needs_rehash:
+            cursor.execute(
+                "UPDATE users SET password = %s WHERE user_id = %s",
+                (hashpassword(password), user_id),
+            )
 
-def passwordSalt(cursor, email):
-    query = "SELECT password FROM users WHERE email = %s"
-    cursor.execute(query, (email,))
-    result = cursor.fetchone()
-    if not result:
-        return None
-    salt, _ = result[0].split(":")
-    return salt
-
-
-def hashAgain(salt, password):
-    hashed = hashlib.sha256((salt + password).encode()).hexdigest()
-    return hashed
+        print("Login Successful")
+        reset_rate_limit(email)
+        return True, user_id
 
 
 def update_userinfo(email=None, name=None, new_email=None):
@@ -201,33 +216,33 @@ def update_userinfo(email=None, name=None, new_email=None):
         return True
 
 
-def update_password(email, old_password, password, re_password):
+def update_password(user_id, old_password, password, re_password):
+    rate_key = f"pwchange:{user_id}"
+    if not check_rate_limit(rate_key):
+        return False
 
     with db() as (conn, cursor):
-        query = "SELECT password FROM users WHERE email = %s"
-        cursor.execute(query, (email,))
+        query = "SELECT password FROM users WHERE user_id = %s"
+        cursor.execute(query, (user_id,))
         row = cursor.fetchone()
         if not row:
             print("The user does not exist!")
             return False
 
-        storedPw = row[0]
-        old_salt, realhashPw = storedPw.split(":")
-        oldPassword_hash = hashAgain(old_salt, old_password)
-
-        if oldPassword_hash != realhashPw:
+        matches, _ = verify_password(old_password, row[0])
+        if not matches:
             print("The password is incorrect!")
             return False
-        else:
-            newPasswordCheck = checkpassword(password)
-            if not newPasswordCheck[0]:
-                return False
-            if password != re_password:
-                print("The password input does not match the given password")
-                return False
-            else:
-                query = "UPDATE users SET password = %s WHERE email = %s"
-                newPassword_hash = hashpassword(password)
-                cursor.execute(query, (newPassword_hash, email,))
-                print("The password has been successfully changed!")
-                return True
+
+        reset_rate_limit(rate_key)
+
+        if not checkpassword(password)[0]:
+            return False
+        if password != re_password:
+            print("The password input does not match the given password")
+            return False
+
+        query = "UPDATE users SET password = %s WHERE user_id = %s"
+        cursor.execute(query, (hashpassword(password), user_id))
+        print("The password has been successfully changed!")
+        return True

@@ -56,8 +56,11 @@ async def update_user_endpoint(
 
 
 @router.put("/update-password")
-async def update_password_endpoint(data: UpdatePasswordRequest):
-    result = update_password(data.email, data.old_password, data.password, data.re_password)
+async def update_password_endpoint(
+    data: UpdatePasswordRequest,
+    current_user_id: int = Depends(get_current_user)
+):
+    result = update_password(current_user_id, data.old_password, data.password, data.re_password)
     if not result:
         raise HTTPException(status_code=400, detail="Password update failed")
     return {"success": True, "message": "Password updated successfully"}

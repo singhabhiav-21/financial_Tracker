@@ -59,17 +59,21 @@ class TestUserManagement(unittest.TestCase):
 
     def test_update_password_success(self):
         register("HankTest", "hank@example.com", "Password123!")
-        result = update_password("hank@example.com", "Password123!", "NewPassword123!", "NewPassword123!")
+        _, user_id = logIn("hank@example.com", "Password123!")
+        result = update_password(user_id, "Password123!", "NewPassword123!", "NewPassword123!")
         self.assertTrue(result)
+        self.assertTrue(logIn("hank@example.com", "NewPassword123!")[0])
 
     def test_update_password_wrong_old(self):
         register("IvyTest", "ivy@example.com", "Password123!")
-        result = update_password("ivy@example.com", "WrongOldPassword!", "NewPassword123!", "NewPassword123!")
+        _, user_id = logIn("ivy@example.com", "Password123!")
+        result = update_password(user_id, "WrongOldPassword!", "NewPassword123!", "NewPassword123!")
         self.assertFalse(result)
 
     def test_update_password_mismatch(self):
         register("JackTest", "jack@example.com", "Password123!")
-        result = update_password("jack@example.com", "Password123!", "NewPassword123!", "Mismatch123!")
+        _, user_id = logIn("jack@example.com", "Password123!")
+        result = update_password(user_id, "Password123!", "NewPassword123!", "Mismatch123!")
         self.assertFalse(result)
 
     def tearDown(cls):

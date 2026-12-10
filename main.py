@@ -16,7 +16,6 @@ if not SECRET_KEY:
 
 app = FastAPI()
 
-# ==================== MIDDLEWARE ====================
 
 app.add_middleware(
     CORSMiddleware,
@@ -48,7 +47,6 @@ async def debug_session_middleware(request: Request, call_next):
     return response
 
 
-# ==================== STATIC FILES ====================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
